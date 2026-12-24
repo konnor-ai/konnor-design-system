@@ -1,5 +1,6 @@
 const tr=(zh,en)=>english?en:zh;
 const aliases={
+ viz:'数据可视化 echarts 图表指南 visualization',area:'gradient 渐变 面积 趋势',finance:'candlestick k线 ohlc 股票 成交量',heat:'热力 heatmap',spark:'sparkline 迷你趋势',gridtable:'排序 表格',
   home:'overview home 总览',type:'typography font 字重 字号 字体 行高 排版 weight',
   colors:'colors colour theme brand 颜色 配色 主题 dark 深色',space:'spacing radius padding margin 留白 圆角 间距',
   components:'loading skeleton tooltip png jpg 格式 骨架屏 加载 提示 input text field dropdown button focus select dialog menu modal form input 组件 焦点 表单 按钮 输入框 下拉 弹窗 菜单 搜索 历史',

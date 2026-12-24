@@ -1,6 +1,6 @@
 ---
 name: konnor-design
-description: Konnor 个人设计系统。用户要求“用我的设计规范”、Konnor 风格、JYBD 视觉，或为本人原创网站、应用、看板、PDF、报告、演示文稿、长图做视觉设计、排版或视觉审查时使用。纯文案、分析、非视觉代码任务不触发。已有品牌、模板和局部修复优先保留原设计。
+description: Konnor 个人设计系统。用户要求“用我的设计规范”、Konnor 风格、JYBD 视觉，或为本人原创网站、应用、数据可视化、看板、PDF、报告、演示文稿、长图做视觉设计、排版或视觉审查时使用。纯文案、分析、非视觉代码任务不触发。已有品牌、模板和局部修复优先保留原设计。
 ---
 
 # Konnor Design System
@@ -15,11 +15,14 @@ description: Konnor 个人设计系统。用户要求“用我的设计规范”
 |任务|按需阅读|
 |---|---|
 |网站、产品界面、移动端、AI 工具|[布局](references/layout.md) 和 [组件](references/components.md)|
-|看板、金融数据与研究图表|[数据](references/data.md) 加对应载体|
+|数据可视化、看板、金融与研究图表|[数据](references/data.md) 加对应载体。交互实例见 [图表指南](assets/templates/guide.html#viz)，实现见 [图表逻辑](assets/templates/viz.js) 和 [样式](assets/templates/viz.css)|
 |PDF、Word、长文|[文档](references/documents.md)|
 |PPT、演示|[演示](references/slides.md)|
 |社交媒体、长图、海报|[图文](references/social.md)|
 |主题切换、品牌映射、颜色选择|[主题](references/themes.md)|
+
+## 数据可视化
+先核对数据来源、时间粒度、单位与计算口径，再按问题选图。无现成图表栈的网页可复用本地 Apache ECharts 和主题变量。结合项目实际数据实现图表、读数、明细与导出，保留已有键盘操作、深浅主题和小屏可读性。示例必须标明来源与范围，不能把模拟行情带入真实业务。按需查阅对应实现，不必加载整个离线手册或压缩库。
 
 ## 维护
 任务偏好留在当前任务。项目约定仅作用于项目。用户明确确认全局变更才更新本 Skill。先改 tokens 或对应规范，再用 python3 scripts/build.py 生成 CSS 和站点，执行 python3 scripts/check.py，复测示例；按需导出迁移包。无需修改全局钩子。其他宿主可将本目录作为上下文，保留相对路径，按其原生机制导入。只在获得授权后对外发布。

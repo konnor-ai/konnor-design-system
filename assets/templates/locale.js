@@ -18,7 +18,7 @@ function localize(container){
 function refreshLanguage(){
   root.lang=english?'en':'zh-Hans';
   $('#settings').innerHTML=ic('gear')+'<span>'+label('设置')+'</span><small>'+(english?'English':'简体中文')+'</small>';
-  $('.nav').innerHTML=Object.entries(sections).map(([g,v])=>'<p>'+label(g)+'</p>'+Object.keys(v).map(link).join('')).join('');
+  $('.nav').innerHTML=Object.entries(sections).map(([g,v])=>'<p>'+label(g)+'</p>'+(g==='数据可视化'?vizNav():Object.keys(v).map(link).join(''))).join('');
   $('.nav').setAttribute('aria-label',label('设计规范目录'));
   $('#search').innerHTML=ic('search')+label('搜索规范')+'<kbd>⌘ K</kbd>';
   $('.crumb').textContent=label('设计系统')+'　/　';

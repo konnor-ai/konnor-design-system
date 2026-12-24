@@ -1,4 +1,4 @@
-"""Regenerate portable CSS and the offline guide using only the Python standard library."""
+"""Regenerate portable CSS and the offline guide using Python and the locally installed ECharts bundle."""
 from pathlib import Path
 import json
 root=Path(__file__).resolve().parents[1]
@@ -22,8 +22,13 @@ css+=(a/'controls.css').read_text(encoding='utf8')
 (a/'variables.css').write_text(css,encoding='utf8')
 refs={p.stem:p.read_text(encoding='utf8') for p in sorted((root/'references').glob('*.md'))}
 template=(a/'templates'/'source.html').read_text(encoding='utf8')
-for k,file in [('DASH','templates/dashboard.js'),('CSV','templates/views.csv'),('PATTERNS','templates/patterns.js'),('UI','templates/guide-ui.css'),('CONTROLS','controls.js'),('LOCALE','templates/locale.js'),('SEARCH','templates/search.js'),('EN','templates/en.json'),('ER','templates/en-docs.json')]:
+for k,file in [('VIZ','templates/viz.js'),('VSTYLE','templates/viz.css'),('DASH','templates/dashboard.js'),('CSV','templates/views.csv'),('PATTERNS','templates/patterns.js'),('UI','templates/guide-ui.css'),('CONTROLS','controls.js'),('LOCALE','templates/locale.js'),('SEARCH','templates/search.js'),('EN','templates/en.json'),('ER','templates/en-docs.json')]:
  template=template.replace('@@'+k+'@@',(a/file).read_text(encoding='utf8'))
 for key,value in {'CSS':css,'TOKENS':json.dumps(t,ensure_ascii=False),'REFS':json.dumps(refs,ensure_ascii=False)}.items():
  template=template.replace('@@'+key+'@@',value.replace('</','<\\/'))
+template=template.replace('@@VERSION@@',t['version'])
+ec=a/'vendor/echarts'
+vendor=(ec/'echarts.min.js').read_text().replace('</script','<\\/script')
+notes='\n'.join((ec/n).read_text() for n in ('LICENSE','NOTICE','LICENSE-zrender','LICENSE-tslib','CopyrightNotice-tslib')).replace('*/','* /').replace('</script','<\\/script')
+template=template.replace('@@EC@@','/*\n'+notes+'\n*/\n'+vendor)
 (a/'templates'/'guide.html').write_text(template,encoding='utf8')

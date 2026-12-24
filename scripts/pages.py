@@ -14,7 +14,8 @@ revision=os.environ.get('CF_PAGES_COMMIT_SHA') or subprocess.check_output(
 if not re.fullmatch(r'[0-9a-f]{40,64}',revision) or not re.fullmatch(r'\d+\.\d+\.\d+',version):
     sys.exit("Invalid release metadata")
 html=html.replace('<head>',f'<head><meta name="kds-revision" content="{revision}">',1)
-html=re.sub(r'<small>v[0-9.]+</small>',f'<small>v{version}</small>',html,count=1)
+if f'<small>v{version}</small>' not in html:
+    sys.exit('Missing release version')
 out=root/'dist'
 out.mkdir(exist_ok=True)
 if any(p.name not in {'index.html','_headers'} or p.is_symlink() for p in out.iterdir()):

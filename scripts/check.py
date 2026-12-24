@@ -9,7 +9,7 @@ def lum(c):
  return sum(w*(v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4) for w,v in zip([.2126,.7152,.0722],vals))
 def ratio(x,y):
  m,n=sorted((lum(x),lum(y)));return (n+.05)/(m+.05)
-assert all((root/p).is_file() for p in re.findall(r'\]\(([^)]+)\)',(root/'SKILL.md').read_text(encoding='utf8')))
+assert all((root/p).is_file() for p in re.findall(r'\]\(([^)#]+)(?:#[^)]*)?\)',(root/'SKILL.md').read_text(encoding='utf8')))
 for k,v in t['themes'].items():
  c=v['colors']
  assert set(c)==set(t['themes']['signature']['colors'])
@@ -44,3 +44,16 @@ assert all(r[k].isdigit() for r in daily for k in ['views','saves','shares'])
 assert (templates/'patterns.js').read_text() in g
 assert (templates/'dashboard.js').read_text().replace('@@CSV@@',(templates/'views.csv').read_text()) in g
 print('PASS' ,len(t['themes']),'themes,',len(t['type']),'text roles,',len(t['density']),'densities')
+# The offline Skill and the public guide must contain the same visualization build.
+import hashlib
+vendor=a/'vendor/echarts'
+lib=(vendor/'echarts.min.js').read_bytes()
+assert hashlib.sha256(lib).hexdigest()=='b66b25aeb4df84e33199dc21694014d336d222cbd9deb0e5a7c14bd6aa0d0fd0'
+assert lib.decode().replace('</script','<\\/script') in g
+for n in ('LICENSE','NOTICE','LICENSE-zrender','LICENSE-tslib','CopyrightNotice-tslib'):
+ assert (vendor/n).read_text().replace('*/','* /') in g,n
+for f in ('viz.js','viz.css'):
+ assert (templates/f).read_text() in g,f
+assert '<small>v'+t['version']+'</small>' in g and '<small>Lab</small>' not in g
+assert 'href="#viz"' in g and 'viz' in source.split("const sections=")[1].split(",nav=")[0]
+print('PASS offline visualization assets, licenses and version',t['version'])

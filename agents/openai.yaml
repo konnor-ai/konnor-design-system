@@ -1,6 +1,6 @@
 interface:
   display_name: "Konnor Design System"
-  short_description: "用个人设计系统制作或审查网页、工作台、报告、演示文稿与图文"
+  short_description: "用个人设计系统制作或审查网页、数据可视化、工作台、报告、演示文稿与图文"
   default_prompt: "请用 $konnor-design 处理当前设计任务，保留原有品牌和内容，检查实际渲染效果。"
   brand_color: "#D1FE17"
 policy:

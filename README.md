@@ -1,12 +1,22 @@
 # Konnor Design System
 
-**[打开在线设计规范 ↗](https://konnor-design-system.pages.dev/)　·　[试用组件](https://konnor-design-system.pages.dev/#components)　·　[下载设计变量](https://konnor-design-system.pages.dev/#use)　·　[查看 Codex Skill](SKILL.md)**
+**[打开在线设计规范 ↗](https://konnor-design-system.pages.dev/)　·　[图表指南](https://konnor-design-system.pages.dev/#viz)　·　[试用组件](https://konnor-design-system.pages.dev/#components)　·　[下载设计变量](https://konnor-design-system.pages.dev/#use)　·　[查看 Codex Skill](SKILL.md)**
 
 Konnor Design System 是一套用于产品界面、数据看板、文档和演示的中英文设计规范。设计师可以在网页里比较不同方案，开发者可以直接使用 CSS 变量，安装了 Skill 的 Codex 也能按同一套规则检查作品。
 
 比如，想知道表格怎样排才能多放几行，又不影响阅读？打开[数据看板](https://konnor-design-system.pages.dev/#data)，展开「查看每日明细」，切换「舒适 / 标准 / 紧凑」，就能直接比较行高和留白。
 
 [![Konnor Design System 首页，展示字体排版、色彩主题、间距圆角和可切换密度的工作台](docs/overview.png)](https://konnor-design-system.pages.dev/)
+
+## 交互图表
+
+打开[图表指南](https://konnor-design-system.pages.dev/#viz)，按问题选择图表。图表主色跟随主题，也可以手动选色。点「数据」核对原始记录，点「代码」查看 ECharts 配置。完整的页面交互见 [viz.js](assets/templates/viz.js) 和 [viz.css](assets/templates/viz.css)。
+
+- [面积图](https://konnor-design-system.pages.dev/#area)支持悬停、方向键、Home 和 End 读数。按 Esc 恢复。切换到折线图或 K 线时保留周期。
+- [金融图表](https://konnor-design-system.pages.dev/#finance)使用模拟指数。上下两图按 UTC 时段对齐。虚线表示最新收盘，MA 12 取截至所选时段的最近 12 根收盘价均值，开头不足 12 根时按已有样本计算。
+- [综合看板](https://konnor-design-system.pages.dev/#data)、[指标卡片](https://konnor-design-system.pages.dev/#kpi)与[数据表格](https://konnor-design-system.pages.dev/#gridtable)共享本地 CSV 最近 14 天的数据。导出文件和代码可包含导入的数值，分享前请核对。
+
+[![面积图的悬停读数、渐隐参考线和时间标签](docs/area.png)](https://konnor-design-system.pages.dev/#area)
 
 ## 从你正在做的事开始
 
@@ -56,6 +66,8 @@ Konnor Design System 是一套用于产品界面、数据看板、文档和演�
 
 <details>
 <summary><strong>维护者指南 · 本地预览、发布与回滚</strong></summary>
+
+离线手册和 Pages 共用 [Apache ECharts 6.1.0](assets/vendor/echarts/) 的本地发行文件及许可声明。构建会校验发行文件，运行时无需外部 CDN。
 
 在 Git 仓库根目录运行以下命令，打开 [本地预览](http://localhost:8000/) 检查页面。
 
