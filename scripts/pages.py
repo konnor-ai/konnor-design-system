@@ -1,12 +1,20 @@
 """Build a static public guide without packaging the working directory."""
 from pathlib import Path
-import subprocess,sys,re
+import subprocess,sys,re,os,json
 root=Path(__file__).resolve().parents[1]
 for script in ('build.py','check.py'):
     subprocess.run([sys.executable,str(root/'scripts'/script)],cwd=root,check=True)
 html=(root/'assets/templates/guide.html').read_text(encoding='utf-8')
 if re.search(r'file://|/Users/|/home/|@font-face|\.woff2?|\.ttf|\.otf|github_pat_|ghp_|BEGIN .*PRIVATE KEY|\.\./work/',html,re.I):
     sys.exit("Local resource or private marker in public page")
+# Display the complete release version and identify the exact deployed revision.
+version=json.loads((root/'assets/tokens.json').read_text(encoding='utf-8'))['version']
+revision=os.environ.get('CF_PAGES_COMMIT_SHA') or subprocess.check_output(
+    ['git','rev-parse','HEAD'],cwd=root,text=True).strip()
+if not re.fullmatch(r'[0-9a-f]{40,64}',revision) or not re.fullmatch(r'\d+\.\d+\.\d+',version):
+    sys.exit("Invalid release metadata")
+html=html.replace('<head>',f'<head><meta name="kds-revision" content="{revision}">',1)
+html=re.sub(r'<small>v[0-9.]+</small>',f'<small>v{version}</small>',html,count=1)
 out=root/'dist'
 out.mkdir(exist_ok=True)
 if any(p.name not in {'index.html','_headers'} or p.is_symlink() for p in out.iterdir()):
