@@ -65,7 +65,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 1. 编辑源文件后重新构建。`assets/templates/guide.html` 和 `assets/variables.css` 由脚本生成。
-2. 检查 `git diff` 和公开页面。仓库保持私有，但网页会嵌入规范正文、双语文案和示例数据。请勿提交个人字体、密钥、私人文档或用户导入的 CSV。
+2. 检查 `git diff` 和公开页面。仓库文件和提交历史将对所有人可见。网页还会嵌入规范正文、双语文案和示例数据。请勿提交个人字体、密钥、私人文档或用户导入的 CSV。
 3. 将审核过的改动推送到 `main`。Cloudflare Pages 自动运行 `python3 scripts/pages.py`，仅发布 `dist/`。单独修改本机 Skill 不会触发部署。
 4. 对照网页的 `kds-revision` 和 Git 提交，复测交互。需要回滚时使用 `git revert` 后推送。同步本机 Skill 时保留专用的 `assets/local-fonts.css`。
 
